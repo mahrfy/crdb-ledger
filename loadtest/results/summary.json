@@ -1,0 +1,42 @@
+{
+  "duration_s": 60.1,
+  "workers": 32,
+  "transfers_ok": 9839,
+  "rejected_insufficient_funds": 0,
+  "errors": 0,
+  "retries_total": 0,
+  "throughput_tps": 163.6,
+  "latency_ms": {
+    "p50": 182.3,
+    "p95": 390.8,
+    "p99": 604.7,
+    "mean": 195.2
+  },
+  "sql_queries_per_node": {
+    "crdb1": 12015.0,
+    "crdb2": 25745.0,
+    "crdb3": 12872.0
+  },
+  "sql_query_share_per_node": {
+    "crdb1": 0.237,
+    "crdb2": 0.508,
+    "crdb3": 0.254
+  },
+  "haproxy_sessions_per_node": {
+    "crdb1": 10,
+    "crdb2": 11,
+    "crdb3": 11
+  },
+  "haproxy_session_share_per_node": {
+    "crdb1": 0.312,
+    "crdb2": 0.344,
+    "crdb3": 0.344
+  },
+  "utilisation_source": "sql_query_count",
+  "invariants": {
+    "money_conserved": true,
+    "negative_balances": 0,
+    "ledger_rows": 9839
+  },
+  "all_nodes_utilised": true
+}
