@@ -166,3 +166,62 @@ currency, duplicate idempotency key, negative balance, and invalid foreign key.
 `erd.svg` is the rendered diagram; `erd.mmd` and `erd.dbml` are editable
 sources. The ledger view is not a physical table and has no independent
 indexes; its rows come directly from the transfer table.
+
+## Transaction core (Member 3)
+
+The reusable transaction engine is in `db.py`; the transfer write path is in
+`repo.py`. Application code should use the repository API with a **connection
+factory**, not keep and reuse a single connection:
+
+```python
+import os
+from repo import transfer
+from db import RetryPolicy, connection_factory
+
+url = os.environ["DATABASE_URL"]
+result = transfer(
+    connection_factory(url),
+    sender_uuid,
+    recipient_uuid,
+    250,                         # integer minor units, never float
+    "client-generated-stable-key",
+    retry_policy=RetryPolicy(max_attempts=10, base_delay=0.025, max_delay=2.0),
+)
+```
+
+`run_tx(connection_factory, fn)` runs the complete closure in a fresh
+`SERIALIZABLE` transaction. SQLSTATE `40001` retries the entire closure; ambiguous-completion `40003` and
+transient connection SQLSTATEs (`08000`, `08001`, `08003`, `08004`, `08006`, `08007`,
+`57P01`, `57P02`, `57P03`) and transport-level `OperationalError`/`OSError`
+are retried with a fresh connection. The retry delay uses capped exponential
+backoff with full jitter. `max_attempts` includes the first attempt. Every
+retry is logged and can be counted through `on_retry(attempt, sqlstate, delay)`.
+
+A connection loss during COMMIT has an ambiguous outcome: the database may
+have committed even though the client did not receive confirmation. The
+repository safely resolves this by rerunning with the **same idempotency key**;
+the unique constraint and payload comparison return the original transfer
+instead of applying the money movement again. Never generate a new key for a
+retry of the same logical request.
+
+The transaction callback must contain database operations only. Do not send
+HTTP responses, publish messages, or mutate external state from a callback
+that may be executed more than once. Any such work belongs after successful
+commit (or in a transactional outbox, if later required).
+
+`transfer.py` remains as a CLI and a backwards-compatible connection-taking
+adapter. New API/CLI code should use `repo.transfer()` because only its fresh
+connection factory can recover from a dead connection.
+
+Run fast retry-engine tests without a cluster:
+
+```sh
+.venv/bin/python 'DB Schema/test_transaction_core.py'
+```
+
+Run CockroachDB integration tests after `make up` and applying the schema:
+
+```sh
+DATABASE_URL='postgresql://root@localhost:26257/ledger?sslmode=disable' \
+  .venv/bin/python 'DB Schema/test_transfer.py'
+```
