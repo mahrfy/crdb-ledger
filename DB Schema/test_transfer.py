@@ -7,16 +7,22 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from threading import Barrier
+from pathlib import Path
+import sys
 from uuid import UUID, uuid4
 from unittest.mock import patch
 
 import psycopg
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from transfer import (
     IdempotencyConflict,
     InsufficientFunds,
     perform_transfer,
 )
+from repo import transfer as repo_transfer
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL", "postgresql://root@localhost:26257/ledger?sslmode=disable"
@@ -189,7 +195,7 @@ class TransferIntegrationTests(unittest.TestCase):
 
     def test_serialization_failure_retries_the_whole_transaction(self) -> None:
         connection = _RetryOnceConnection(self.source_id, self.destination_id)
-        with patch("transfer.time.sleep") as sleep:
+        with patch("db.time.sleep") as sleep:
             result = perform_transfer(
                 connection,
                 self.source_id,
@@ -200,6 +206,30 @@ class TransferIntegrationTests(unittest.TestCase):
         self.assertFalse(result.replayed)
         self.assertEqual(connection.attempt, 2)
         sleep.assert_called_once()
+
+    def test_repo_transfer_with_factory_is_idempotent(self) -> None:
+        factory = lambda: psycopg.connect(  # noqa: E731
+            DATABASE_URL, autocommit=True, connect_timeout=5
+        )
+        key = f"{self.prefix}-repo-factory"
+        first = repo_transfer(
+            factory, self.source_id, self.destination_id, 200, key
+        )
+        replay = repo_transfer(
+            factory, self.source_id, self.destination_id, 200, key
+        )
+        self.assertFalse(first.replayed)
+        self.assertTrue(replay.replayed)
+        self.assertEqual(first.transfer_id, replay.transfer_id)
+        with psycopg.connect(DATABASE_URL, autocommit=True) as connection:
+            balances = connection.execute(
+                "SELECT id, balance_minor FROM accounts WHERE id IN (%s, %s)",
+                (self.source_id, self.destination_id),
+            ).fetchall()
+            self.assertEqual(
+                {account_id: balance for account_id, balance in balances},
+                {self.source_id: 800, self.destination_id: 200},
+            )
 
     def test_simultaneous_debits_cannot_overspend(self) -> None:
         requests = 20

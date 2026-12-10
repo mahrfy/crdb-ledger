@@ -68,3 +68,15 @@ validation, and database design details.
 
 The three-node cluster is ready for schema and app development. The database
 schema and seed instructions are in `DB Schema/`.
+
+
+## Transaction core (Member 3)
+
+The application-facing modules are at the repository root: `db.py` provides
+`run_tx(connection_factory, fn)` and `repo.py` provides the idempotent
+`transfer(connection_factory, ...)` operation. Both are also mirrored under
+`DB Schema/` for the existing database deliverable and CLI workflow. New API
+code should import from the repository root and supply a factory that opens a
+`db.connection_factory(url)` (fresh `psycopg` connection, `autocommit=True`, 5s connect timeout). See
+`DB Schema/README.md#transaction-core-member-3` for retry semantics, example
+usage, and test commands.
