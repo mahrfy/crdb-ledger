@@ -1,42 +1,72 @@
 {
-  "duration_s": 60.1,
+  "driver": "HTTP POST /transfers -> FastAPI (api.main) -> repo.transfer -> HAProxy -> CockroachDB",
+  "database": "ledger_loadtest",
+  "duration_s": 60.9,
   "workers": 32,
-  "transfers_ok": 9839,
+  "transfers_ok": 1268,
+  "replays_checked": 58,
+  "replays_verified_noop": 58,
   "rejected_insufficient_funds": 0,
   "errors": 0,
-  "retries_total": 0,
-  "throughput_tps": 163.6,
+  "error_samples": [],
+  "throughput_tps": 20.8,
   "latency_ms": {
-    "p50": 182.3,
-    "p95": 390.8,
-    "p99": 604.7,
-    "mean": 195.2
+    "p50": 1455.7,
+    "p95": 1757.8,
+    "p99": 1893.5,
+    "mean": 1466.1
   },
   "sql_queries_per_node": {
-    "crdb1": 12015.0,
-    "crdb2": 25745.0,
-    "crdb3": 12872.0
+    "crdb1": 3775.0,
+    "crdb2": 3066.0,
+    "crdb3": 3582.0
   },
   "sql_query_share_per_node": {
-    "crdb1": 0.237,
-    "crdb2": 0.508,
-    "crdb3": 0.254
-  },
-  "haproxy_sessions_per_node": {
-    "crdb1": 10,
-    "crdb2": 11,
-    "crdb3": 11
-  },
-  "haproxy_session_share_per_node": {
-    "crdb1": 0.312,
-    "crdb2": 0.344,
+    "crdb1": 0.362,
+    "crdb2": 0.294,
     "crdb3": 0.344
   },
+  "sql_conns_per_node": {
+    "crdb1": 28.0,
+    "crdb2": 19.0,
+    "crdb3": 21.0
+  },
+  "haproxy_sessions_per_node": {
+    "crdb1": 483.0,
+    "crdb2": 394.0,
+    "crdb3": 456.0
+  },
+  "haproxy_session_share_per_node": {
+    "crdb1": 0.362,
+    "crdb2": 0.296,
+    "crdb3": 0.342
+  },
   "utilisation_source": "sql_query_count",
+  "node_ready_samples": {
+    "crdb1": {
+      "ready": 25,
+      "not_ready": 0
+    },
+    "crdb2": {
+      "ready": 25,
+      "not_ready": 0
+    },
+    "crdb3": {
+      "ready": 25,
+      "not_ready": 0
+    }
+  },
+  "node_down_observed": [],
+  "node_down_seconds_approx": {},
   "invariants": {
     "money_conserved": true,
+    "total_balance_minor": 1000000000,
+    "expected_total_minor": 1000000000,
     "negative_balances": 0,
-    "ledger_rows": 9839
+    "accounts": 1000,
+    "ledger_rows": 1268,
+    "ledger_entry_rows": 2536,
+    "ledger_entries_balanced": true
   },
   "all_nodes_utilised": true
 }

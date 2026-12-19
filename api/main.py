@@ -1,7 +1,4 @@
-"""REST layer: validate input, call the transaction core, map errors to HTTP codes.
-
-Run from the repo root:  uvicorn api.main:app --port 8000
-"""
+"""REST API for crdb-ledger. Run from the repo root with uvicorn."""
 import logging
 from typing import Annotated
 from uuid import UUID
@@ -22,11 +19,11 @@ logger = logging.getLogger("crdb.api")
 app = FastAPI(title="crdb-ledger API")
 
 
-# ---------- error mapping (one place, so routes stay short) ----------
 def _json(status: int, detail: str, headers: dict | None = None) -> JSONResponse:
     return JSONResponse(status_code=status, content={"detail": detail}, headers=headers)
 
 
+# Map transaction/repository errors to HTTP responses in one place.
 @app.exception_handler(AccountNotFound)
 async def _account_not_found(request, exc):
     return _json(404, str(exc))
@@ -48,8 +45,8 @@ async def _currency_mismatch(request, exc):
 
 
 async def _db_error(request, exc):
-    # Retries are already exhausted inside run_tx by the time we get here.
-    if retryable(exc):  # 40001, connection lost, node down...
+    # run_tx has already used all its retries by the time we get here.
+    if retryable(exc):  # serialization failure or connection problem
         return _json(
             503,
             "Database temporarily unavailable. Retry with the same Idempotency-Key.",
@@ -63,16 +60,16 @@ app.add_exception_handler(psycopg.Error, _db_error)
 app.add_exception_handler(OSError, _db_error)
 
 
-# ---------- routes ----------
 @app.get("/health")
 def health():
-    store.ping()  # DB unreachable -> 503 via _db_error (HAProxy/CI can rely on this)
+    store.ping()  # fails with 503 via _db_error if the DB is unreachable
     return {"status": "ok"}
 
 
 @app.post("/accounts", response_model=AccountOut, status_code=201)
 def create_account(body: AccountIn):
-    return store.create_account(body.account_name, body.currency_code, body.opening_balance_minor)
+    return store.create_account(body.account_name, body.currency_code,
+                                body.opening_balance_minor)
 
 
 @app.get("/accounts/{account_id}", response_model=AccountOut)
@@ -92,10 +89,14 @@ def create_transfer(
     try:
         result = transfer(store.connect, body.from_account, body.to_account,
                           body.amount_minor, idempotency_key)
-    except ValueError as exc:  # e.g. blank/whitespace-only key rejected by repo.py
+    except ValueError as exc:  # e.g. a blank/whitespace-only key
         raise HTTPException(422, str(exc))
     if result.replayed:
-        response.status_code = 200  # same key seen before: original result, nothing moved
+        response.status_code = 200  # already applied; nothing moved this time
+    logger.info(
+        "transfer completed idempotency_key=%s transfer_id=%s replayed=%s",
+        idempotency_key, result.transfer_id, result.replayed,
+    )
     return TransferOut(transfer_id=result.transfer_id, replayed=result.replayed)
 
 

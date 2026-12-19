@@ -1,7 +1,7 @@
 COMPOSE := docker compose
-export node
+export node delay
 
-.PHONY: up down cluster-up cluster-down status logs init-check demo clean restart-node kill-node
+.PHONY: up down cluster-up cluster-down status logs init-check demo clean restart-node kill-node api schema test test-unit loadtest chaos-demo
 
 up:
 	$(COMPOSE) up -d crdb1 crdb2 crdb3 haproxy
@@ -37,3 +37,25 @@ kill-node restart-node:
 
 clean:
 	$(COMPOSE) down -v
+
+# App and test helpers
+api:
+	uvicorn api.main:app --host 0.0.0.0 --port 8000
+
+test: test-unit
+
+# Unit and API tests; no Docker or database needed
+test-unit:
+	python -m pytest -q 'DB Schema/test_transaction_core.py' tests/test_api_http.py
+
+loadtest:
+	python loadtest/loadtest.py --workers 32 --duration 60
+
+chaos-demo:
+	bash scripts/chaos-loadtest.sh "$${node:-crdb2}" "$${delay:-10}"
+
+# Apply schema + indexes + demo rows to the running cluster
+schema:
+	docker compose exec -T crdb1 cockroach sql --insecure < 'DB Schema/schema.sql'
+	docker compose exec -T crdb1 cockroach sql --insecure < 'DB Schema/indexes.sql'
+	docker compose exec -T crdb1 cockroach sql --insecure < 'DB Schema/seed.sql'

@@ -1,8 +1,7 @@
 USE ledger;
 
--- Demonstration-only accounts and movements. IDs and idempotency keys are
--- deterministic so the script can be re-run without duplicating these rows.
--- ledger_entries is a view and is populated automatically from transfers.
+-- Demo rows only. Fixed IDs and keys make the script safe to run again;
+-- ledger_entries is a view, so it fills itself from transfers.
 BEGIN;
 
 INSERT INTO accounts (id, account_name, currency_code, balance_minor)

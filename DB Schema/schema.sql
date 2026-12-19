@@ -1,4 +1,4 @@
--- CockroachDB 23.1-compatible schema for crdb-ledger.
+-- Schema for crdb-ledger (CockroachDB v23.1).
 CREATE DATABASE IF NOT EXISTS ledger;
 USE ledger;
 
@@ -41,8 +41,8 @@ CREATE TABLE IF NOT EXISTS transfers (
 );
 
 -- Each persisted transfer contributes exactly one debit and one equal credit.
--- Keeping the postings derived prevents callers from inserting half a transfer
--- or posting it to accounts other than the recorded sender and recipient.
+-- Deriving them from transfers means a transfer can't have half a posting or
+-- post to an account other than the recorded sender/recipient.
 CREATE OR REPLACE VIEW ledger_entries AS
     SELECT
         id AS transfer_id,

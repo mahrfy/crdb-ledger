@@ -1,18 +1,20 @@
-"""Request/response models. Pydantic rejects bad input with 422 before any SQL runs."""
+"""Pydantic request/response models. Bad input is rejected with 422 before SQL."""
 from datetime import datetime
 from typing import Annotated
 from uuid import UUID
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
-MAX_INT8 = 2**63 - 1  # BIGINT limit, same as repo.py
+MAX_INT8 = 2**63 - 1  # BIGINT upper limit, same as repo.py
 
-# Money is an integer number of minor units (piastres): 10000 = 100.00 EGP.
-# strict=True rejects "100" (string) and 100.5 (float) instead of silently converting.
+# Amounts are integer minor units (piastres/cents), e.g. 10000 = 100.00 EGP.
+# strict=True makes "100" and 100.5 validation errors instead of being coerced.
 PositiveAmount = Annotated[int, Field(strict=True, gt=0, le=MAX_INT8)]
 NonNegativeAmount = Annotated[int, Field(strict=True, ge=0, le=MAX_INT8)]
-# The DB rejects blank names (CHECK on btrim), so strip spaces here and answer 422, not 500.
-AccountName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+# Strip names here so a blank name gives 422 instead of hitting the DB CHECK.
+AccountName = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+]
 
 
 class TransferIn(BaseModel):
@@ -29,7 +31,7 @@ class TransferIn(BaseModel):
 
 class TransferOut(BaseModel):
     transfer_id: UUID
-    replayed: bool  # True = this key was already used; nothing moved this time
+    replayed: bool  # True if this key was already used and nothing moved
 
 
 class TransferDetail(BaseModel):

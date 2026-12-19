@@ -1,8 +1,8 @@
 # Transaction contract (Member 3 -> Member 4)
 
-What the API layer gets from the finished transaction core. Code lives at the
-repo root: `db.py` (retry engine) and `repo.py` (transfer write path). Run API
-code from the repo root so `import db` / `import repo` resolve.
+This is what the API layer gets from the transaction core. Both modules are
+at the repo root: `db.py` has the retry loop and `repo.py` has the transfer
+operation, so API code should be run from the repo root.
 
 ## Setup
 
@@ -14,54 +14,59 @@ from repo import transfer
 factory = connection_factory(os.environ["DATABASE_URL"])
 ```
 
-`DATABASE_URL` points at HAProxy, never at a single node, e.g.
-`postgresql://root@localhost:26257/ledger?sslmode=disable`.
-`connection_factory` opens a **fresh** connection per attempt with
-`autocommit=True` and a 5s connect timeout. Do not hand `run_tx` a pooled
-connection: it closes the connection it was given after each attempt.
+`DATABASE_URL` should point to HAProxy (`localhost:26257`), not to a single
+node, for example
+`postgresql://root@localhost:26257/ledger?sslmode=disable`. The factory opens
+a new connection on each call with `autocommit=True` and a 5 s connect
+timeout. `run_tx` closes the connection after every attempt, so don't pass it
+a shared or pooled connection.
 
-## transfer()
+## Calling transfer()
 
 ```python
 result = transfer(
     factory,
     from_account_id,   # UUID or UUID string
     to_account_id,     # UUID or UUID string, must differ from sender
-    amount_minor,      # int minor units (cents), never float
+    amount_minor,      # integer minor units (piastres/cents), never float
     idempotency_key,   # client-generated, stable across retries, <=128 chars
     retry_policy=RetryPolicy(max_attempts=10, base_delay=0.025, max_delay=2.0),
-    on_retry=None,     # optional fn(attempt, sqlstate, delay) for metrics/logs
+    on_retry=None,     # optional fn(attempt, sqlstate, delay)
 )
 # result.transfer_id: UUID, result.replayed: bool
 ```
 
-Rules:
+How it behaves:
 
-- Same key + same payload on retry returns the original result with
-  `replayed=True`; money moves exactly once. This also covers a lost COMMIT
-  response (ambiguous outcome): resend with the **same** key.
-- Same key + different payload raises `IdempotencyConflict`.
-- Never generate a new key for a retry of the same logical request.
-- `run_tx` retries the whole transaction body (SQLSTATE `40001`, `40003`,
-  connection states `08xxx`/`57Pxx`, transport `OperationalError`/`OSError`)
-  with capped exponential backoff + full jitter. Do not add another retry
-  loop around `transfer()`; `on_retry` is the counting hook.
+- If the key and payload match an existing transfer, the original result is
+  returned with `replayed=True` and no money moves again. This covers a lost
+  COMMIT response too, so retry with the same key when the outcome is unclear.
+- Reusing a key with a different payload raises `IdempotencyConflict`.
+- Don't generate a new key for a retry of the same request.
+- `run_tx` retries the whole closure on SQLSTATE `40001`, `40003`, connection
+  states `08xxx`/`57Pxx`, and transport `OperationalError`/`OSError`, using
+  capped exponential backoff with full jitter. There is no need for another
+  retry loop around `transfer()`; use `on_retry` if you want to count retries.
 
-## Error mapping for HTTP
+## Error mapping in the API
 
-| Exception | HTTP |
+The mappings below are implemented in `api/main.py` and covered by
+`tests/test_api_http.py`:
+
+| Exception / validation failure | HTTP |
 |---|---|
-| `ValueError` (bad UUID, amount, key) | 400 |
+| Pydantic validation (bad UUID/type, non-positive amount, same accounts, blank account name) or `ValueError` from `repo.transfer` (e.g. whitespace-only key) | 422 |
 | `repo.AccountNotFound` | 404 |
 | `repo.IdempotencyConflict` | 409 |
-| `repo.InsufficientFunds`, `repo.CurrencyMismatch` | 422 |
-| `psycopg.errors.SerializationFailure` / `StatementCompletionUnknown` / `OperationalError` after retries | 503 (retry exhausted) |
-| other `psycopg.Error` | 500 |
+| `repo.InsufficientFunds` | 409 |
+| `repo.CurrencyMismatch` | 422 |
+| `psycopg.Error`/`OSError` after retries where `db.retryable(exc)` is true (`40001`, `40003`, connection states `08xxx`/`57Pxx`, transport failures) | 503 with `Retry-After: 1` |
+| any other `psycopg.Error` | 500 |
 
-Log the idempotency key, `transfer_id`, and `replayed` on every transfer.
+Each transfer logs the idempotency key, `transfer_id` and `replayed` flag.
 
 ## Legacy path
 
 `DB Schema/transfer.py: perform_transfer(connection, ...)` keeps the old
-single-connection signature for the CLI/tests. It cannot recover a dead
-connection. New API code uses `repo.transfer(factory, ...)` only.
+single-connection signature for the CLI and existing tests. It can't reconnect
+if that connection dies. New API code should use `repo.transfer(factory, ...)`.

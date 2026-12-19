@@ -29,7 +29,7 @@ services:
       - crdb3_data:/cockroach/cockroach-data
     restart: unless-stopped
 
-  # one-shot: waits for a node, then inits if needed, then exits
+  # one-shot init: exits once a node is reachable
   init:
     image: cockroachdb/cockroach:v23.1.17
     entrypoint: ["/bin/sh", "/init.sh"]

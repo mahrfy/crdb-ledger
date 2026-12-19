@@ -1,10 +1,7 @@
-"""The only place the API touches SQL (accounts + transfer lookups).
+"""Account and transfer queries used by the API.
 
-Money movement is NOT here: it lives in repo.transfer() (Transaction core).
-Column names verified against the real `ledger` database (SHOW CREATE TABLE):
-  accounts:  id, account_name, currency_code, balance_minor, created_at
-  transfers: id, idempotency_key, from_account_id, to_account_id,
-             amount_minor, currency_code, created_at
+Transfers themselves are performed by repo.transfer(); this module only
+reads/creates rows. The column lists match the `ledger` schema.
 """
 import os
 
@@ -12,15 +9,14 @@ import psycopg
 
 from db import RetryPolicy, run_tx
 
-# Always connect through HAProxy (:26257), never to one node directly,
-# so the API keeps working when a node is killed.
+# Connect through HAProxy on :26257 so a stopped node doesn't break the API.
 DATABASE_URL = os.getenv(
     "DATABASE_URL", "postgresql://root@localhost:26257/ledger?sslmode=disable"
 )
 
 
 def connect():
-    """Fresh autocommit connection per call (what run_tx / transfer() require)."""
+    """Open a fresh autocommit connection (required by run_tx/transfer)."""
     return psycopg.connect(DATABASE_URL, autocommit=True, connect_timeout=5)
 
 
@@ -29,7 +25,8 @@ def ping() -> None:
            policy=RetryPolicy(max_attempts=2))
 
 
-def create_account(account_name: str, currency_code: str, opening_balance_minor: int) -> dict:
+def create_account(account_name: str, currency_code: str,
+                   opening_balance_minor: int) -> dict:
     def tx(conn):
         return conn.execute(
             """INSERT INTO accounts (account_name, currency_code, balance_minor)
@@ -71,4 +68,5 @@ def get_transfer(transfer_id) -> dict | None:
 
 
 def _account(row) -> dict:
-    return dict(zip(("id", "account_name", "currency_code", "balance_minor", "created_at"), row))
+    keys = ("id", "account_name", "currency_code", "balance_minor", "created_at")
+    return dict(zip(keys, row))

@@ -1,0 +1,76 @@
+{
+  "driver": "HTTP POST /transfers -> FastAPI (api.main) -> repo.transfer -> HAProxy -> CockroachDB",
+  "database": "ledger_loadtest",
+  "duration_s": 61.0,
+  "workers": 32,
+  "transfers_ok": 950,
+  "replays_checked": 47,
+  "replays_verified_noop": 47,
+  "rejected_insufficient_funds": 0,
+  "errors": 0,
+  "error_samples": [],
+  "throughput_tps": 15.6,
+  "latency_ms": {
+    "p50": 1827.5,
+    "p95": 2328.2,
+    "p99": 6468.1,
+    "mean": 1954.9
+  },
+  "sql_queries_per_node": {
+    "crdb1": 3477.0,
+    "crdb2": 1642.0,
+    "crdb3": 2867.0
+  },
+  "sql_query_share_per_node": {
+    "crdb1": 0.435,
+    "crdb2": 0.206,
+    "crdb3": 0.359
+  },
+  "sql_conns_per_node": {
+    "crdb1": 40.0,
+    "crdb2": 21.0,
+    "crdb3": 48.0
+  },
+  "haproxy_sessions_per_node": {
+    "crdb1": 448.0,
+    "crdb2": 233.0,
+    "crdb3": 369.0
+  },
+  "haproxy_session_share_per_node": {
+    "crdb1": 0.427,
+    "crdb2": 0.222,
+    "crdb3": 0.351
+  },
+  "utilisation_source": "sql_query_count",
+  "node_ready_samples": {
+    "crdb1": {
+      "ready": 26,
+      "not_ready": 0
+    },
+    "crdb2": {
+      "ready": 18,
+      "not_ready": 8
+    },
+    "crdb3": {
+      "ready": 26,
+      "not_ready": 0
+    }
+  },
+  "node_down_observed": [
+    "crdb2"
+  ],
+  "node_down_seconds_approx": {
+    "crdb2": 16.0
+  },
+  "invariants": {
+    "money_conserved": true,
+    "total_balance_minor": 1000000000,
+    "expected_total_minor": 1000000000,
+    "negative_balances": 0,
+    "accounts": 1000,
+    "ledger_rows": 950,
+    "ledger_entry_rows": 1900,
+    "ledger_entries_balanced": true
+  },
+  "all_nodes_utilised": true
+}

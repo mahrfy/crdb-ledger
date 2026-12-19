@@ -29,10 +29,9 @@ replica_gaps() {
 }
 
 proxy_states() {
-    local address
-    address=$(timeout -k 1s 3s docker compose port haproxy 8025) || return 1
-    curl -fsS --max-time 3 "http://$address/;csv" |
-        awk -F, '$1 == "crdb_nodes" && $2 ~ /^crdb[123]$/ { print $2, $18 }'
+    local csv
+    csv=$(crdb_exec haproxy sh -c "wget -qO- 'http://127.0.0.1:8025/;csv'") || return 1
+    awk -F, '$1 == "crdb_nodes" && $2 ~ /^crdb[123]$/ { print $2, $18 }' <<< "$csv"
 }
 
 proxy_matches() {
@@ -47,13 +46,19 @@ proxy_matches() {
 }
 
 published_sql_ready() {
-    local address
-    address=$(timeout -k 1s 3s docker compose port haproxy 26257) || return 1
-    # Send a PostgreSQL SSLRequest over the WSL host port. Insecure CockroachDB
-    # responds with N; a port forward alone can accept TCP and then close it.
-    timeout -k 1s 3s bash -c '
-        exec 3<>"/dev/tcp/$1/$2"
-        printf "\x00\x00\x00\x08\x04\xd2\x16\x2f" >&3
-        IFS= read -r -N 1 reply <&3 && [ "$reply" = N ]
-    ' _ "${address%:*}" "${address##*:}"
+    # Open a TCP connection to the published HAProxy port and send a
+    # PostgreSQL SSLRequest. CockroachDB should answer with 'N' (no SSL).
+    # python3 keeps this working the same in WSL and Linux.
+    timeout -k 1s 6s python3 - <<'PY' >/dev/null 2>&1
+import socket
+import sys
+
+try:
+    with socket.create_connection(("127.0.0.1", 26257), timeout=5) as sock:
+        sock.settimeout(5)
+        sock.sendall(b"\x00\x00\x00\x08\x04\xd2\x16\x2f")
+        sys.exit(0 if sock.recv(1) == b"N" else 1)
+except OSError:
+    sys.exit(1)
+PY
 }

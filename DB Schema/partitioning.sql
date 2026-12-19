@@ -1,10 +1,8 @@
--- Intentionally no partitioning is configured for the current course workload.
+-- No partitioning here on purpose.
 --
--- CockroachDB already distributes table ranges across cluster nodes. UUID
--- primary keys generated with gen_random_uuid() avoid the sequential-key write
--- hotspot common to integer IDs. Hash partitioning a small ledger would add
--- complexity and can make account-history reads more expensive.
+-- CockroachDB already splits ranges across nodes, and random UUID primary keys
+-- avoid the sequential-key hotspot. We didn't find a hot index that justified
+-- hash-sharding; if a load test shows one later, compare a hash-sharded index
+-- with the current query plan before adding it.
 --
--- Revisit a CockroachDB hash-sharded secondary index only after measuring a
--- sequential-index hotspot under representative load. This file is deliberately
--- comment-only; it is safe to execute and does not change schema behavior.
+-- This file is comment-only and safe to run.

@@ -1,0 +1,886 @@
+[
+  {
+    "t": 2.0,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8219.0,
+        "sql_conns": 2.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 3223.0,
+        "sql_conns": 1.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8105.0,
+        "sql_conns": 1.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1063,
+        "UP"
+      ],
+      "crdb2": [
+        881,
+        "UP"
+      ],
+      "crdb3": [
+        1021,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 4.29,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8322.0,
+        "sql_conns": 2.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 3330.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8243.0,
+        "sql_conns": 0.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1072,
+        "UP"
+      ],
+      "crdb2": [
+        892,
+        "UP"
+      ],
+      "crdb3": [
+        1037,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 6.63,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8407.0,
+        "sql_conns": 0.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 3407.0,
+        "sql_conns": 9.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8356.0,
+        "sql_conns": 3.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1084,
+        "UP"
+      ],
+      "crdb2": [
+        910,
+        "UP"
+      ],
+      "crdb3": [
+        1053,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 8.82,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8506.0,
+        "sql_conns": 2.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 3548.0,
+        "sql_conns": 2.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8431.0,
+        "sql_conns": 0.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1098,
+        "UP"
+      ],
+      "crdb2": [
+        922,
+        "UP"
+      ],
+      "crdb3": [
+        1061,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 11.02,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8600.0,
+        "sql_conns": 7.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 3661.0,
+        "sql_conns": 2.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8533.0,
+        "sql_conns": 4.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1114,
+        "UP"
+      ],
+      "crdb2": [
+        937,
+        "UP"
+      ],
+      "crdb3": [
+        1077,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 13.45,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8677.0,
+        "sql_conns": 13.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8584.0,
+        "sql_conns": 14.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1127,
+        "UP"
+      ],
+      "crdb2": [
+        949,
+        "UP 1/2"
+      ],
+      "crdb3": [
+        1090,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 15.69,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8686.0,
+        "sql_conns": 14.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8622.0,
+        "sql_conns": 14.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1130,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1094,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 17.96,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 8914.0,
+        "sql_conns": 1.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8795.0,
+        "sql_conns": 2.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1150,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1113,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 20.15,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 9104.0,
+        "sql_conns": 2.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 8941.0,
+        "sql_conns": 1.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1175,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1130,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 22.33,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 9288.0,
+        "sql_conns": 4.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9072.0,
+        "sql_conns": 4.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1206,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1147,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 24.48,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 9514.0,
+        "sql_conns": 6.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9178.0,
+        "sql_conns": 0.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1226,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1159,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 26.65,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 9658.0,
+        "sql_conns": 4.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9297.0,
+        "sql_conns": 5.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1250,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1177,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 28.89,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 9832.0,
+        "sql_conns": 5.0
+      },
+      "crdb2": {
+        "ready": false,
+        "sql_queries": null,
+        "sql_conns": null
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9434.0,
+        "sql_conns": 2.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1272,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1192,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 31.12,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10016.0,
+        "sql_conns": 7.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 0.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9554.0,
+        "sql_conns": 1.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1297,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN"
+      ],
+      "crdb3": [
+        1207,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 33.55,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10220.0,
+        "sql_conns": 0.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 0.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9652.0,
+        "sql_conns": 1.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1321,
+        "UP"
+      ],
+      "crdb2": [
+        959,
+        "DOWN 1/2"
+      ],
+      "crdb3": [
+        1222,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 35.78,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10361.0,
+        "sql_conns": 7.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 40.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9801.0,
+        "sql_conns": 1.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1338,
+        "UP"
+      ],
+      "crdb2": [
+        964,
+        "UP"
+      ],
+      "crdb3": [
+        1238,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 38.15,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10470.0,
+        "sql_conns": 1.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 140.0,
+        "sql_conns": 2.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 9896.0,
+        "sql_conns": 6.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1351,
+        "UP"
+      ],
+      "crdb2": [
+        979,
+        "UP"
+      ],
+      "crdb3": [
+        1254,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 40.42,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10535.0,
+        "sql_conns": 1.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 225.0,
+        "sql_conns": 1.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10046.0,
+        "sql_conns": 0.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1359,
+        "UP"
+      ],
+      "crdb2": [
+        989,
+        "UP"
+      ],
+      "crdb3": [
+        1270,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 42.58,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10643.0,
+        "sql_conns": 2.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 352.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10138.0,
+        "sql_conns": 0.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1373,
+        "UP"
+      ],
+      "crdb2": [
+        1005,
+        "UP"
+      ],
+      "crdb3": [
+        1281,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 44.85,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10817.0,
+        "sql_conns": 6.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 415.0,
+        "sql_conns": 2.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10205.0,
+        "sql_conns": 9.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1399,
+        "UP"
+      ],
+      "crdb2": [
+        1014,
+        "UP"
+      ],
+      "crdb3": [
+        1294,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 47.07,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 10912.0,
+        "sql_conns": 0.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 528.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10332.0,
+        "sql_conns": 3.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1410,
+        "UP"
+      ],
+      "crdb2": [
+        1033,
+        "UP"
+      ],
+      "crdb3": [
+        1310,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 49.58,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 11006.0,
+        "sql_conns": 3.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 672.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10446.0,
+        "sql_conns": 0.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1420,
+        "UP"
+      ],
+      "crdb2": [
+        1045,
+        "UP"
+      ],
+      "crdb3": [
+        1321,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 51.89,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 11072.0,
+        "sql_conns": 4.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 818.0,
+        "sql_conns": 6.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10552.0,
+        "sql_conns": 1.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1431,
+        "UP"
+      ],
+      "crdb2": [
+        1066,
+        "UP"
+      ],
+      "crdb3": [
+        1335,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 54.31,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 11248.0,
+        "sql_conns": 4.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 876.0,
+        "sql_conns": 1.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10629.0,
+        "sql_conns": 3.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1455,
+        "UP"
+      ],
+      "crdb2": [
+        1072,
+        "UP"
+      ],
+      "crdb3": [
+        1346,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 56.59,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 11408.0,
+        "sql_conns": 0.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 968.0,
+        "sql_conns": 0.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10694.0,
+        "sql_conns": 1.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1472,
+        "UP"
+      ],
+      "crdb2": [
+        1083,
+        "UP"
+      ],
+      "crdb3": [
+        1354,
+        "UP"
+      ]
+    }
+  },
+  {
+    "t": 58.82,
+    "nodes": {
+      "crdb1": {
+        "ready": true,
+        "sql_queries": 11476.0,
+        "sql_conns": 0.0
+      },
+      "crdb2": {
+        "ready": true,
+        "sql_queries": 1059.0,
+        "sql_conns": 1.0
+      },
+      "crdb3": {
+        "ready": true,
+        "sql_queries": 10815.0,
+        "sql_conns": 6.0
+      }
+    },
+    "haproxy": {
+      "crdb1": [
+        1483,
+        "UP"
+      ],
+      "crdb2": [
+        1095,
+        "UP"
+      ],
+      "crdb3": [
+        1372,
+        "UP"
+      ]
+    }
+  }
+]
